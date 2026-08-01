@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorry & Happy Girlfriend's Day 💌</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap');
+
+        :root {
+            --paper: #FFF8EF;
+            --paper-2: #FFF1E0;
+            --ink: #3A2E28;
+            --pink: #F3A6B9;
+            --pink-deep: #E4667F;
+            --lavender: #C6A9E8;
+            --mint: #9FD8C4;
+            --sun: #F6C453;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Patrick Hand', cursive;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* ---- paper texture via subtle repeating lines ---- */
+        body {
+            background-image:
+                radial-gradient(circle at 1px 1px, rgba(58, 46, 40, 0.06) 1px, transparent 0);
+            background-size: 22px 22px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Caveat', cursive;
+            margin: 0;
+        }
+
+        /* ---------- floating doodles layer ---------- */
+        #doodle-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .float-doodle {
+            position: absolute;
+            opacity: 0.55;
+            animation: drift 14s ease-in-out infinite;
+        }
+
+        @keyframes drift {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-26px) rotate(8deg);
+            }
+        }
+
+        /* ---------- layout ---------- */
+        main {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 40px 20px 100px;
+        }
+
+        section {
+            margin-bottom: 70px;
+        }
+
+        /* ---------- hero ---------- */
+        .hero {
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--sun);
+            color: var(--ink);
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 6px 22px;
+            border-radius: 40px;
+            border: 2.5px dashed var(--ink);
+            transform: rotate(-3deg);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            line-height: 1.05;
+            color: var(--pink-deep);
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .hero h1 .accent {
+            color: var(--lavender);
+        }
+
+        .hero p.sub {
+            font-size: 1.5rem;
+            margin-top: 10px;
+            color: var(--ink);
+        }
+
+        .heart-underline {
+            width: 160px;
+            margin: 18px auto 0;
+            display: block;
+        }
+
+        /* ---------- sketchy card ---------- */
+        .sketch-card {
+            background: var(--paper-2);
+            border: 2.5px solid var(--ink);
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            padding: 34px 30px;
+            position: relative;
+            box-shadow: 6px 6px 0 rgba(58, 46, 40, 0.12);
+        }
+
+        .sketch-card::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 24px;
+            width: 60px;
+            height: 20px;
+            background: var(--pink);
+            border: 2px solid var(--ink);
+            border-radius: 4px;
+            transform: rotate(-6deg);
+            opacity: 0.9;
+        }
+
+        .tag {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: var(--pink-deep);
+            display: inline-block;
+            margin-bottom: 8px;
+            border-bottom: 3px wavy var(--pink);
+        }
+
+        .letter p {
+            font-size: 1.35rem;
+            line-height: 1.65;
+        }
+
+        .letter .signoff {
+            margin-top: 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            text-align: right;
+            color: var(--pink-deep);
+        }
+
+        /* ---------- reasons grid ---------- */
+        .reasons-title {
+            text-align: center;
+            font-size: 2.6rem;
+            color: var(--lavender);
+            margin-bottom: 26px;
+        }
+
+        .reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .reason-note {
+            background: #fff;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            padding: 18px;
+            font-size: 1.2rem;
+            transform: rotate(var(--r, -2deg));
+            box-shadow: 4px 4px 0 rgba(58, 46, 40, 0.1);
+            position: relative;
+        }
+
+        .reason-note:nth-child(2n) {
+            --r: 2deg;
+        }
+
+        .reason-note:nth-child(3n) {
+            --r: -1deg;
+        }
+
+        .reason-note::before {
+            content: "📌";
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.4rem;
+        }
+
+        /* ---------- forgiveness interactive ---------- */
+        .forgive-box {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .forgive-box h2 {
+            font-size: 2.6rem;
+            color: var(--pink-deep);
+            margin-bottom: 10px;
+        }
+
+        .forgive-box p {
+            font-size: 1.3rem;
+            margin-bottom: 26px;
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 70px;
+        }
+
+        button {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 12px 34px;
+            border-radius: 40px;
+            border: 2.5px solid var(--ink);
+            cursor: pointer;
+            transition: transform .15s ease;
+        }
+
+        #yes-btn {
+            background: var(--mint);
+            color: var(--ink);
+            box-shadow: 4px 4px 0 rgba(58, 46, 40, 0.2);
+        }
+
+        #yes-btn:hover {
+            transform: scale(1.06) rotate(-2deg);
+        }
+
+        #no-btn {
+            background: var(--pink);
+            color: var(--ink);
+            position: relative;
+        }
+
+        #forgive-result {
+            display: none;
+            margin-top: 30px;
+            font-size: 1.8rem;
+            font-family: 'Caveat', cursive;
+            color: var(--pink-deep);
+        }
+
+        /* ---------- girlfriend day wish ---------- */
+        .wish-card {
+            text-align: center;
+        }
+
+        .wish-card h2 {
+            font-size: 3rem;
+            color: var(--pink-deep);
+        }
+
+        .wish-card p {
+            font-size: 1.35rem;
+            max-width: 600px;
+            margin: 14px auto 0;
+            line-height: 1.6;
+        }
+
+        /* ---------- footer ---------- */
+        footer {
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            color: var(--ink);
+            opacity: 0.8;
+            padding-bottom: 30px;
+        }
+
+        /* confetti */
+        .confetti-piece {
+            position: fixed;
+            top: -10px;
+            z-index: 50;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        @media (max-width:520px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .reasons-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="doodle-layer"></div>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <span class="badge">🗓️ August 1st • Girlfriend's Day</span>
+            <h1>I'm <span class="accent">Sorry</span>,<br>My Love</h1>
+            <p class="sub">…and Happy Girlfriend's Day to the best part of my everyday 💕</p>
+            <svg class="heart-underline" viewBox="0 0 200 30" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5,15 Q30,-5 55,15 T105,15 T155,15 T195,15" stroke="#E4667F" stroke-width="3" fill="none"
+                    stroke-linecap="round" />
+            </svg>
+        </section>
+
+        <!-- APOLOGY LETTER -->
+        <section class="letter">
+            <div class="sketch-card">
+                <span class="tag">a little note</span>
+                <p>
+                    Hey you... ❤️
+                    Mujhe pata hai ke mujhse ghalti hui. Main yahan koi bahana banane ya apni ghalti ko chhupane nahi
+                    aaya. Main sirf dil se tumse maafi maangna chahta hoon.
+                    Tum us insaan ki haqdar ho jo tumhari feelings ka khayal rakhe, jo tumhe takleef dene se pehle soch
+                    le... na ke baad mein pachtaye❤️
+
+                </p>
+                <p>
+                    You mean way too much to me to let this sit between us. So on a day
+                    that's supposed to be about celebrating you, mn chahta hun ki tum mujhy maaf kro , and then spend
+                    the rest of it reminding you why you're so
+                    loved.
+                </p>
+                <p class="signoff">– the guy who's trying to be better for you 🐻</p>
+            </div>
+        </section>
+
+        <!-- REASONS -->
+        <section>
+            <h2 class="reasons-title">Reasons I'm Lucky</h2>
+            <div class="reasons">
+                <div class="reason-note">Your laugh fixes my whole day, every time.</div>
+                <div class="reason-note">You put up with my nonsense with so much patience.</div>
+                <div class="reason-note">You make ordinary days feel like something worth remembering.</div>
+                <div class="reason-note">You call me out when I'm wrong — I need that.</div>
+                <div class="reason-note">You're the softest place I know, even when I don't deserve it.</div>
+                <div class="reason-note">You choose "us" even on the hard days.</div>
+            </div>
+        </section>
+
+        <!-- FORGIVENESS INTERACTIVE -->
+        <section class="forgive-box">
+            <div class="sketch-card">
+                <h2>So... will you forgive me?</h2>
+                <p>(the "no" button is a little shy 🙈)</p>
+                <div class="btn-row">
+                    <button id="yes-btn" onclick="forgiveMe()">Yes, I forgive you 🤍</button>
+                    <button id="no-btn">No 😤</button>
+                </div>
+                <div id="forgive-result"></div>
+            </div>
+        </section>
+
+        <!-- GIRLFRIEND DAY WISH -->
+        <section class="wish-card">
+            <div class="sketch-card">
+                <h2>Happy Girlfriend's Day 🎀</h2>
+                <p>
+                    Today's for celebrating you and your kindness, your patience, the way
+                    you make my world softer just by being in it. Thank you for staying,
+                    for loving me through my flaws, and for being exactly who you are.
+                    Here's to us, sorry and all. I love you.
+                    i know mn bht bura hun pr i really love you ..
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            made with love from chuhu and a whole lot of "I'm sorry" 🖊️💗
+        </footer>
+
+    </main>
+
+    <script>
+        /* ---------------- floating doodles ---------------- */
+        const doodleLayer = document.getElementById('doodle-layer');
+
+        const doodleSvgs = [
+            // heart
+            `<svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.6-9C.7 8.4 2.4 4 6.4 4c2 0 3.6 1.3 4.6 3 1-1.7 2.6-3 4.6-3 4 0 5.7 4.4 4 8-2.6 4.4-9.6 9-9.6 9z" fill="#F3A6B9" stroke="#3A2E28" stroke-width="1.5"/></svg>`,
+            // star doodle
+            `<svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 2l1.8 5.6H20l-4.8 3.5 1.8 5.7L12 13.3 6.9 16.8l1.8-5.7L4 7.6h6.2z" fill="#F6C453" stroke="#3A2E28" stroke-width="1.2"/></svg>`,
+            // squiggle
+            `<svg width="40" height="20" viewBox="0 0 60 20"><path d="M2,10 Q10,-2 18,10 T34,10 T50,10" stroke="#C6A9E8" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+            // small heart outline
+            `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.6-9C.7 8.4 2.4 4 6.4 4c2 0 3.6 1.3 4.6 3 1-1.7 2.6-3 4.6-3 4 0 5.7 4.4 4 8-2.6 4.4-9.6 9-9.6 9z" fill="none" stroke="#E4667F" stroke-width="1.8"/></svg>`,
+            // flower
+            `<svg width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3" fill="#9FD8C4" stroke="#3A2E28" stroke-width="1"/><circle cx="12" cy="18" r="3" fill="#9FD8C4" stroke="#3A2E28" stroke-width="1"/><circle cx="6" cy="12" r="3" fill="#9FD8C4" stroke="#3A2E28" stroke-width="1"/><circle cx="18" cy="12" r="3" fill="#9FD8C4" stroke="#3A2E28" stroke-width="1"/><circle cx="12" cy="12" r="2.6" fill="#F6C453" stroke="#3A2E28" stroke-width="1"/></svg>`
+        ];
+
+        const doodleCount = window.innerWidth < 600 ? 12 : 22;
+        for (let i = 0; i < doodleCount; i++) {
+            const el = document.createElement('div');
+            el.className = 'float-doodle';
+            el.innerHTML = doodleSvgs[Math.floor(Math.random() * doodleSvgs.length)];
+            el.style.left = Math.random() * 95 + 'vw';
+            el.style.top = Math.random() * 95 + 'vh';
+            el.style.animationDuration = (10 + Math.random() * 10) + 's';
+            el.style.animationDelay = (Math.random() * 6) + 's';
+            doodleLayer.appendChild(el);
+        }
+
+        /* ---------------- shy "No" button ---------------- */
+        const noBtn = document.getElementById('no-btn');
+        const btnRow = document.querySelector('.btn-row');
+        const noPhrases = ["No 😤", "Nope!", "Nuh-uh", "Still no 🙅‍♀️", "Try again?", "Please? 🥺", "hehe no"];
+        let dodgeCount = 0;
+
+        function dodge() {
+            const rowRect = btnRow.getBoundingClientRect();
+            const maxX = rowRect.width - noBtn.offsetWidth - 10;
+            const maxY = rowRect.height - noBtn.offsetHeight - 10;
+            const x = Math.max(0, Math.random() * maxX);
+            const y = Math.max(0, Math.random() * maxY);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            dodgeCount++;
+            noBtn.textContent = noPhrases[Math.min(dodgeCount, noPhrases.length - 1)];
+        }
+
+        noBtn.addEventListener('mouseover', dodge);
+        noBtn.addEventListener('click', (e) => { e.preventDefault(); dodge(); });
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); });
+
+        /* ---------------- forgive + confetti ---------------- */
+        function forgiveMe() {
+            const result = document.getElementById('forgive-result');
+            result.style.display = 'block';
+            result.textContent = "Yay 🥹 thank you for forgiving me — I love you so much!";
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            const colors = ['#F3A6B9', '#C6A9E8', '#9FD8C4', '#F6C453', '#E4667F'];
+            for (let i = 0; i < 70; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                const size = 6 + Math.random() * 6;
+                piece.style.width = size + 'px';
+                piece.style.height = size + 'px';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.opacity = 1;
+                document.body.appendChild(piece);
+
+                const duration = 2200 + Math.random() * 1800;
+                const rotate = Math.random() * 720 - 360;
+                const drift = (Math.random() - 0.5) * 200;
+
+                piece.animate([
+                    { transform: `translate(0,0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate(${drift}px, 100vh) rotate(${rotate}deg)`, opacity: 0.9 }
+                ], { duration: duration, easing: 'ease-in', fill: 'forwards' });
+
+                setTimeout(() => piece.remove(), duration + 200);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
